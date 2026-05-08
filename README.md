@@ -2,7 +2,8 @@
 
 A simple, modern To-Do List application built with C++ and Qt6, featuring a desktop application and a KDE Plasma widget (Plasmoid).
 
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/5b3052fc-48b2-46cb-9d1d-e2307690d731" />
+<img width="853" height="480" alt="Screenshot_20260509_033932-1" src="https://github.com/user-attachments/assets/4a2ddba0-b739-47cc-994e-7692e064bb57" />
+
 
 ## Prerequisites (Dependencies)
 
