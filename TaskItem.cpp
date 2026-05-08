@@ -30,7 +30,6 @@ void TaskItem::setupUi(const QString &time, const QString &description) {
     layout->addWidget(descLabel, 1);
     layout->addWidget(deleteBtn);
 
-    // Modern card-like styling for Android feel
     setStyleSheet(
         "TaskItem { background-color: white; border: 1px solid #e0e0e0; border-radius: 4px; margin: 2px; }"
         "TaskItem:hover { border-color: #bdbdbd; background-color: #fafafa; }"

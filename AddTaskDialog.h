@@ -24,4 +24,4 @@ private:
     QDialogButtonBox *buttonBox;
 };
 
-#endif // ADDTASKDIALOG_H
+#endif

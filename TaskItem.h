@@ -18,4 +18,4 @@ private:
     void setupUi(const QString &time, const QString &description);
 };
 
-#endif // TASKITEM_H
+#endif

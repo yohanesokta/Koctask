@@ -2,13 +2,7 @@
 
 A simple, modern To-Do List application built with C++ and Qt6, featuring a desktop application and a KDE Plasma widget (Plasmoid).
 
-## Features
-- **Standalone App**: Manage your tasks with a clean, Android-inspired interface.
-- **KDE Plasma Widget**: View your tasks directly on your desktop or panel.
-- **Auto-Sync**: The widget automatically refreshes when tasks are updated via the app.
-- **Calendar Integration**: Organize tasks by date.
-
----
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/5b3052fc-48b2-46cb-9d1d-e2307690d731" />
 
 ## Prerequisites (Dependencies)
 

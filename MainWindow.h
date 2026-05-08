@@ -35,9 +35,8 @@ private:
     QLabel *currentDateLabel;
     QDate currentSelectedDate;
 
-    // In-memory storage for tasks
     QJsonObject allData;
     QJsonObject lastSavedData;
 };
 
-#endif // MAINWINDOW_H
+#endif

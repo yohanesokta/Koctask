@@ -55,7 +55,6 @@ void MainWindow::setupUi() {
     setWindowTitle("My To-Do List");
     resize(500, 500);
 
-    // Connect signals
     connect(addBtn, &QPushButton::clicked, this, &MainWindow::onAddButtonClicked);
     connect(dateBtn, &QPushButton::clicked, this, &MainWindow::onDateButtonClicked);
     connect(applyBtn, &QPushButton::clicked, this, &MainWindow::saveTasks);
@@ -79,7 +78,6 @@ void MainWindow::loadTasks() {
             file.close();
         }
     } else {
-        // Create new file with default empty object {}
         if (file.open(QIODevice::WriteOnly)) {
             file.write("{}");
             file.close();
