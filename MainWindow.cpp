@@ -22,8 +22,8 @@ void MainWindow::setupUi() {
     setCentralWidget(centralWidget);
 
     QVBoxLayout *mainLayout = new QVBoxLayout(centralWidget);
-    mainLayout->setContentsMargins(20, 20, 20, 20);
-    mainLayout->setSpacing(15);
+    mainLayout->setContentsMargins(15, 15, 15, 15);
+    mainLayout->setSpacing(10);
 
     QHBoxLayout *headerLayout = new QHBoxLayout();
 
@@ -53,7 +53,7 @@ void MainWindow::setupUi() {
     mainLayout->addWidget(taskList);
 
     setWindowTitle("My To-Do List");
-    resize(600, 700);
+    resize(500, 500);
 
     // Connect signals
     connect(addBtn, &QPushButton::clicked, this, &MainWindow::onAddButtonClicked);

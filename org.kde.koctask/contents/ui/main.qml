@@ -58,8 +58,10 @@ PlasmoidItem {
 
     fullRepresentation: Item {
         id: container
-        Layout.minimumWidth: Kirigami.Units.gridUnit * 22
-        Layout.minimumHeight: Kirigami.Units.gridUnit * 28
+        Layout.minimumWidth: Kirigami.Units.gridUnit * 12
+        Layout.preferredWidth: Kirigami.Units.gridUnit * 20
+        Layout.minimumHeight: Kirigami.Units.gridUnit * 4
+        Layout.preferredHeight: Kirigami.Units.gridUnit * 15
 
         MouseArea {
             anchors.fill: parent
@@ -72,12 +74,12 @@ PlasmoidItem {
 
         ColumnLayout {
             anchors.fill: parent
-            anchors.margins: Kirigami.Units.largeSpacing
-            spacing: Kirigami.Units.largeSpacing
+            anchors.margins: Kirigami.Units.mediumSpacing
+            spacing: Kirigami.Units.mediumSpacing
 
             RowLayout {
                 Layout.fillWidth: true
-                
+
                 PlasmaComponents.Button {
                     icon.name: "go-previous"
                     flat: true
@@ -94,7 +96,7 @@ PlasmoidItem {
                     horizontalAlignment: Text.AlignHCenter
                     text: formatDate(selectedDate)
                     font.bold: true
-                    font.pointSize: 13
+                    font.pointSize: 11
                     color: "#ffffff"
                 }
 
@@ -116,16 +118,16 @@ PlasmoidItem {
                 Layout.fillHeight: true
                 clip: true
                 model: getTasksForSelectedDate()
-                spacing: Kirigami.Units.mediumSpacing
-                
+                spacing: Kirigami.Units.smallSpacing
+
                 delegate: Item {
                     width: taskListView.width
-                    height: contentColumn.height + Kirigami.Units.gridUnit
-                    
+                    height: contentColumn.height + Kirigami.Units.smallSpacing * 2
+
                     Rectangle {
                         anchors.fill: parent
                         color: Kirigami.Theme.backgroundColor
-                        radius: 6
+                        radius: 4
                         border.color: Kirigami.Theme.alternateBackgroundColor
                         border.width: 1
 
@@ -134,17 +136,17 @@ PlasmoidItem {
                             anchors.left: parent.left
                             anchors.right: parent.right
                             anchors.verticalCenter: parent.verticalCenter
-                            anchors.margins: Kirigami.Units.largeSpacing
-                            
+                            anchors.margins: Kirigami.Units.mediumSpacing
+
                             RowLayout {
-                                spacing: Kirigami.Units.largeSpacing
-                                
+                                spacing: Kirigami.Units.mediumSpacing
+
                                 Rectangle {
                                     width: Kirigami.Units.gridUnit * 3
                                     height: Kirigami.Units.gridUnit * 1.5
                                     color: Kirigami.Theme.highlightColor
                                     radius: 4
-                                    
+
                                     PlasmaComponents.Label {
                                         anchors.centerIn: parent
                                         text: modelData.time
@@ -153,7 +155,7 @@ PlasmoidItem {
                                         font.pointSize: 9
                                     }
                                 }
-                                
+
                                 PlasmaComponents.Label {
                                     Layout.fillWidth: true
                                     text: modelData.desc
@@ -168,7 +170,7 @@ PlasmoidItem {
 
             RowLayout {
                 Layout.fillWidth: true
-                
+
                 PlasmaComponents.Button {
                     text: "Refresh"
                     icon.name: "view-refresh"

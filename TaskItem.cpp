@@ -8,8 +8,8 @@ TaskItem::TaskItem(const QString &time, const QString &description, QWidget *par
 
 void TaskItem::setupUi(const QString &time, const QString &description) {
     QHBoxLayout *layout = new QHBoxLayout(this);
-    layout->setContentsMargins(15, 12, 15, 12);
-    layout->setSpacing(15);
+    layout->setContentsMargins(10, 4, 10, 4);
+    layout->setSpacing(10);
 
     QLabel *timeLabel = new QLabel(time, this);
     timeLabel->setStyleSheet("font-weight: bold; color: #555;");
