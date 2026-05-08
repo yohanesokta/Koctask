@@ -69,8 +69,17 @@ void MainWindow::setApplyButtonEnabled(bool enabled) {
     }
 }
 
+QString MainWindow::getFilePath() const {
+    QString path = QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + "/task";
+    QDir dir(path);
+    if (!dir.exists()) {
+        dir.mkpath(".");
+    }
+    return path + "/task.json";
+}
+
 void MainWindow::loadTasks() {
-    QFile file("task.json");
+    QFile file(getFilePath());
     if (file.exists()) {
         if (file.open(QIODevice::ReadOnly)) {
             lastSavedData = QJsonDocument::fromJson(file.readAll()).object();
@@ -89,7 +98,7 @@ void MainWindow::loadTasks() {
 }
 
 void MainWindow::saveTasks() {
-    QFile file("task.json");
+    QFile file(getFilePath());
     if (file.open(QIODevice::WriteOnly)) {
         file.write(QJsonDocument(allData).toJson());
         file.close();

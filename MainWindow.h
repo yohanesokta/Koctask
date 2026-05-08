@@ -10,6 +10,9 @@
 #include <QLabel>
 #include <QJsonObject>
 
+#include <QStandardPaths>
+#include <QDir>
+
 class MainWindow : public QMainWindow {
     Q_OBJECT
 
@@ -27,6 +30,7 @@ private:
     void saveTasks();
     void updateTaskList();
     void setApplyButtonEnabled(bool enabled);
+    QString getFilePath() const;
 
     QListWidget *taskList;
     QPushButton *addBtn;

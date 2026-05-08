@@ -1,0 +1,30 @@
+CARA MEMBUAT DAN UPLOAD PLASMOID (KOCTASK)
+
+1. Persiapan Akhir (Update Binary)
+Sebelum dibungkus, pastikan binary 'task' terbaru sudah ada di dalam folder widget.
+Jalankan perintah ini di folder utama:
+$ make
+
+2. Membuat File .plasmoid
+Gunakan perintah zip untuk membungkus folder widget. Pastikan Anda berada di dalam folder 'org.kde.koctask' agar struktur folder di dalam ZIP benar.
+$ cd org.kde.koctask
+$ zip -r ../koctask.plasmoid .
+
+File bernama 'koctask.plasmoid' akan muncul di folder utama proyek Anda.
+
+3. Penting Sebelum Upload (Portabilitas)
+Pastikan di file 'org.kde.koctask/contents/ui/main.qml', variabel 'filePath' TIDAK menggunakan path absolut (/home/user/...). Gunakan StandardPaths agar bisa jalan di komputer orang lain:
+
+Contoh yang benar (Portable):
+property string filePath: StandardPaths.writableLocation(StandardPaths.GenericConfigLocation) + "/task/task.json"
+
+4. Cara Upload ke Pling (KDE Store)
+- Buka https://www.pling.com/
+- Login ke akun Anda.
+- Klik "Add Product".
+- Pilih Kategori: Plasma Extensions -> Plasma 6 Widgets.
+- Upload file 'koctask.plasmoid'.
+- Masukkan deskripsi dan screenshot aplikasi.
+- Klik "Save".
+
+Selesai! Widget Anda sekarang tersedia untuk publik.

@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
+import QtCore
 import org.kde.plasma.plasmoid
 import org.kde.plasma.components 3.0 as PlasmaComponents
 import org.kde.kirigami as Kirigami
@@ -10,7 +11,7 @@ PlasmoidItem {
 
     property date selectedDate: new Date()
     property var taskData: ({})
-    property string filePath: "/home/yohanesokta/Documents/Code/todolist/task.json"
+    property string filePath: "/home/yohanesokta/.config/task/task.json"
     property bool showControls: false
     property string lastModified: ""
 
@@ -20,11 +21,11 @@ PlasmoidItem {
     }
 
     function loadTasks() {
-        executableSource.connectSource("cat " + filePath);
+        executableSource.connectSource("cat '" + filePath + "'");
     }
 
     function checkFileChange() {
-        executableSource.connectSource("stat -c %Y " + filePath);
+        executableSource.connectSource("stat -c %Y '" + filePath + "'");
     }
 
     function getTasksForSelectedDate() {
