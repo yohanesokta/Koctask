@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Name": "Koctask",
+        "Description": "Task Manager Widget",
+        "Icon": "view-list-text",
+        "Authors": [
+            {
+                "Name": "yohanesoktanio",
+                "Email": "yohanesokta@github.com"
+            }
+        ],
+        "Category": "Utilities",
+        "Id": "org.kde.koctask",
+        "Version": "1.0",
+        "Website": "https://github.com/yohanesokta"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
