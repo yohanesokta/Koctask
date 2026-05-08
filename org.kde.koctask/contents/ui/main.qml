@@ -11,6 +11,8 @@ PlasmoidItem {
     property date selectedDate: new Date()
     property var taskData: ({})
     property string filePath: "/home/yohanesokta/Documents/Code/todolist/task.json"
+    property bool showControls: false
+    property string lastModified: ""
 
     function formatDate(date) {
         const days = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
@@ -19,6 +21,10 @@ PlasmoidItem {
 
     function loadTasks() {
         executableSource.connectSource("cat " + filePath);
+    }
+
+    function checkFileChange() {
+        executableSource.connectSource("stat -c %Y " + filePath);
     }
 
     function getTasksForSelectedDate() {
@@ -32,7 +38,17 @@ PlasmoidItem {
         return list;
     }
 
-    Component.onCompleted: loadTasks()
+    Component.onCompleted: {
+        loadTasks();
+        refreshTimer.start();
+    }
+
+    Timer {
+        id: refreshTimer
+        interval: 2000
+        repeat: true
+        onTriggered: checkFileChange()
+    }
 
     compactRepresentation: PlasmaComponents.Label {
         text: "Koctask"
@@ -46,9 +62,12 @@ PlasmoidItem {
         Layout.minimumHeight: Kirigami.Units.gridUnit * 28
 
         MouseArea {
-            id: mainMouseArea
             anchors.fill: parent
             hoverEnabled: true
+            onEntered: root.showControls = true
+            onExited: root.showControls = false
+            propagateComposedEvents: true
+            onPressed: (mouse) => mouse.accepted = false
         }
 
         ColumnLayout {
@@ -58,12 +77,11 @@ PlasmoidItem {
 
             RowLayout {
                 Layout.fillWidth: true
-                opacity: mainMouseArea.containsMouse ? 1 : 0
-                Behavior on opacity { NumberAnimation { duration: 200 } }
                 
                 PlasmaComponents.Button {
                     icon.name: "go-previous"
                     flat: true
+                    visible: root.showControls || hovered
                     onClicked: {
                         var d = new Date(selectedDate);
                         d.setDate(d.getDate() - 1);
@@ -77,12 +95,13 @@ PlasmoidItem {
                     text: formatDate(selectedDate)
                     font.bold: true
                     font.pointSize: 13
-                    color: Kirigami.Theme.highlightColor
+                    color: "#ffffff"
                 }
 
                 PlasmaComponents.Button {
                     icon.name: "go-next"
                     flat: true
+                    visible: root.showControls || hovered
                     onClicked: {
                         var d = new Date(selectedDate);
                         d.setDate(d.getDate() + 1);
@@ -149,13 +168,12 @@ PlasmoidItem {
 
             RowLayout {
                 Layout.fillWidth: true
-                opacity: mainMouseArea.containsMouse ? 1 : 0
-                Behavior on opacity { NumberAnimation { duration: 200 } }
                 
                 PlasmaComponents.Button {
                     text: "Refresh"
                     icon.name: "view-refresh"
                     flat: true
+                    visible: root.showControls || hovered
                     onClicked: loadTasks()
                 }
 
@@ -165,6 +183,7 @@ PlasmoidItem {
                     text: "Edit"
                     icon.name: "edit-entry"
                     flat: true
+                    visible: root.showControls || hovered
                     onClicked: {
                         let path = Qt.resolvedUrl("..").toString().replace("file://", "");
                         executableSource.connectSource(path + "/bin/task");
@@ -185,6 +204,12 @@ PlasmoidItem {
                 } catch (e) {
                     taskData = {};
                 }
+            } else if (sourceName.startsWith("stat ")) {
+                let currentMod = data["stdout"].trim();
+                if (root.lastModified !== "" && root.lastModified !== currentMod) {
+                    loadTasks();
+                }
+                root.lastModified = currentMod;
             }
             disconnectSource(sourceName);
         }
